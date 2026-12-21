@@ -1,6 +1,6 @@
-// ===== ARVX WATCHER v5 - WA + 【entity-BAILEYS¦canonical_name=BAILEYS】 + SEMUA LIBRARY =====
+// ===== ARVX WATCHER v5 - WA + entity-BAILEYScanonical_name=BAILEYS + SEMUA LIBRARY =====
 // WA: 11 feed aktif, 22 Nov 2026
-// 【entity-BAILEYS¦canonical_name=BAILEYS】: 【entity-GitHub¦canonical_name=GitHub】 Releases resmi
+// entity-BAILEYScanonical_name=BAILEYS: entity-GitHubcanonical_name=GitHub Releases resmi
 // LIBS: 11 feed update library dari package.json lu
 
 import fs from 'fs';
@@ -23,7 +23,7 @@ const FEEDS_WA = [
   { name: 'Android Authority', url: 'https://www.androidauthority.com/feed/', weight: 55 },
 ];
 
-// ===== FEED 【entity-BAILEYS¦canonical_name=BAILEYS】 - RESMI =====
+// ===== FEED entity-BAILEYScanonical_name=BAILEYS - RESMI =====
 const FEEDS_BAILEYS = [
   { name: 'BAILEYS Releases', url: 'https://github.com/WhiskeySockets/Baileys/releases.atom', weight: 100 },
   { name: 'BAILEYS Commits', url: 'https://github.com/WhiskeySockets/Baileys/commits/master.atom', weight: 80 },
@@ -52,16 +52,16 @@ const FEEDS_LIBS = [
 export const LIB_WEBSITES = [
   { lib: '@whiskeysockets/baileys', versi: '6.7.24', web: 'https://baileys.wiki', github: 'https://github.com/WhiskeySockets/Baileys', npm: 'https://www.npmjs.com/package/@whiskeysockets/baileys' },
   { lib: '@hapi/boom', versi: '10.0.1', web: 'https://hapi.dev', github: 'https://github.com/hapijs/boom', npm: 'https://www.npmjs.com/package/@hapi/boom' },
-  { lib: 'Axios', versi: '1.21.1', web: 'https://axios-http.com', 【entity-github¦canonical_name=GitHub】: 'https://github.com/axios/axios', npm: 'https://www.npmjs.com/package/axios' },
-  { lib: 'cheerio', versi: '1.2.0', web: 'https://cheerio.js.org', 【entity-github¦canonical_name=GitHub】: 'https://github.com/cheeriojs/cheerio', npm: 'https://www.npmjs.com/package/cheerio' },
-  { lib: 'dotenv', versi: '18.0.10', web: 'https://github.com/motdotla/dotenv', 【entity-github¦canonical_name=GitHub】: 'https://github.com/motdotla/dotenv', npm: 'https://www.npmjs.com/package/dotenv' },
-  { lib: 'file-type', versi: '22.3.0', web: 'https://github.com/sindresorhus/file-type', 【entity-github¦canonical_name=GitHub】: 'https://github.com/sindresorhus/file-type', npm: 'https://www.npmjs.com/package/file-type' },
+    { lib: 'axios', versi: '1.21.1', web: 'https://axios-http.com', github: 'https://github.com/axios/axios', npm: 'https://www.npmjs.com/package/axios' },
+  { lib: 'cheerio', versi: '1.2.0', web: 'https://cheerio.js.org', github: 'https://github.com/cheeriojs/cheerio', npm: 'https://www.npmjs.com/package/cheerio' },
+  { lib: 'dotenv', versi: '18.0.10', web: 'https://github.com/motdotla/dotenv', github: 'https://github.com/motdotla/dotenv', npm: 'https://www.npmjs.com/package/dotenv' },
+  { lib: 'file-type', versi: '22.3.0', web: 'https://github.com/sindresorhus/file-type', github: 'https://github.com/sindresorhus/file-type', npm: 'https://www.npmjs.com/package/file-type' },
   { lib: 'js-yaml', versi: '4.1.0', web: 'https://github.com/nodeca/js-yaml', github: 'https://github.com/nodeca/js-yaml', npm: 'https://www.npmjs.com/package/js-yaml' },
   { lib: 'node-cache', versi: '5.1.2', web: 'https://github.com/node-cache/node-cache', github: 'https://github.com/node-cache/node-cache', npm: 'https://www.npmjs.com/package/node-cache' },
-  { lib: 'node-webpmux', versi: '^3.2.0', web: 'https://www.npmjs.com/package/node-webpmux', 【entity-github¦canonical_name=GitHub】: 'https://www.npmjs.com/package/node-webpmux', npm: 'https://www.npmjs.com/package/node-webpmux' },
-  { lib: 'pino', versi: '10.4.0', web: 'https://getpino.io', 【entity-github¦canonical_name=GitHub】: 'https://github.com/pinojs/pino', npm: 'https://www.npmjs.com/package/pino' },
-  { lib: 'qrcode-terminal', versi: '0.12.0', web: 'https://github.com/gtanner/qrcode-terminal', 【entity-github¦canonical_name=GitHub】: 'https://github.com/gtanner/qrcode-terminal', npm: 'https://www.npmjs.com/package/qrcode-terminal' },
-  { lib: 'sharp', versi: '0.35.5', web: 'https://sharp.pixelplumbing.com', 【entity-github¦canonical_name=GitHub】: 'https://github.com/lovell/sharp', npm: 'https://www.npmjs.com/package/sharp' },
+  { lib: 'node-webpmux', versi: '^3.2.0', web: 'https://www.npmjs.com/package/node-webpmux', github: 'https://www.npmjs.com/package/node-webpmux', npm: 'https://www.npmjs.com/package/node-webpmux' },
+  { lib: 'pino', versi: '10.4.0', web: 'https://getpino.io', github: 'https://github.com/pinojs/pino', npm: 'https://www.npmjs.com/package/pino' },
+  { lib: 'qrcode-terminal', versi: '0.12.0', web: 'https://github.com/gtanner/qrcode-terminal', github: 'https://github.com/gtanner/qrcode-terminal', npm: 'https://www.npmjs.com/package/qrcode-terminal' },
+  { lib: 'sharp', versi: '0.35.5', web: 'https://sharp.pixelplumbing.com', github: 'https://github.com/lovell/sharp', npm: 'https://www.npmjs.com/package/sharp' },
 ];
 
 const BAD_WORDS = ['sponsored','advertisement','promo code','giveaway','discount code','buy now','coupon','casino','slot gacor','judi','togel','crypto giveaway','airdrop'];
