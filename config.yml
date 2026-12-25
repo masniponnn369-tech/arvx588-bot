@@ -5,19 +5,19 @@ bot:
   timezone: "Asia/Jakarta"
 
 owner:
-  number: "628157159957"
-  bot_number: "79778547925"
+  number: "" # Isi nomor owner tanpa +, contoh: 6281234567890 (atau di .env OWNER_NUMBER)
+  bot_number: "" # Isi nomor bot tanpa + (atau di .env BOT_NUMBER)
   dm_security_log: true
 
 group:
   name: "ARVX 588"
-  invite_link: "https://chat.whatsapp.com/IcECPgfBoCT0HT78QJxoyr"
-  whitelist_invite_code: "IcECPgfBoCT0HT78QJxoyr"
+  invite_link: "" # Isi link grup resmi jika ada
+  whitelist_invite_code: "" # Isi kode invite grup resmi (opsional)
   intro_timeout_hours: 24
   channel_jid: ""
 
-# PERTAHANAN DEFAULT - ANTI-TOXIC / BADWORDS UDAH DIHAPUS TOTAL
-# Kata kotor biar admin asli yang handle, bot gak ikut campur
+# Semua key memakai huruf kecil agar 100% konsisten dengan perintah dan logika bot
+# Kata kotor / toxic sengaja ditangani admin asli, bukan bot
 defense_defaults:
   welcome: true
   antilink: true
@@ -36,9 +36,11 @@ defense_defaults:
   antifakeadmin: true
   antiimpersonasi: true
   scamcheck: true
-  antipromo: true
+  antipromosi: true
   antidisappearing: true
   antihapusreaksi: true
+  antipollpalsu: true
+  smarttext: true
 
 thresholds:
   max_warn: 3
@@ -47,3 +49,17 @@ thresholds:
   virtex_max_chars: 4000
   max_mentions: 5
   raid_max_joins: 5
+  sticker_spam_max: 6
+  sticker_spam_window_sec: 15
+  reaction_spam_max: 10
+  reaction_spam_window_sec: 60
+
+auto_update:
+  enabled: true
+  check_interval_minutes: 60
+  auto_install: true
+  auto_restart: false
+  check_git_repo: false
+  repo_url: "https://github.com/masniponnn369-tech/arvx588-bot"
+  branch: "main"
+  notify_owner: true

@@ -1,33 +1,32 @@
 {
   "name": "arvx588-wa-bot",
-  "version": "2.0.0",
-  "description": "Bot WhatsApp Grup ARVX 588 - Ultimate Defense & Auto-Log (Nov 2026)",
+  "version": "2.1.0",
+  "description": "Bot WhatsApp Grup ARVX 588 - Defense Shield & Auto-Update Library",
   "type": "module",
   "main": "index.js",
   "engines": {
-    "node": ">=26.0.0"
+    "node": ">=22.0.0"
   },
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "check": "node --check index.js && node --check updater.js && node -e \"import('js-yaml').then(async y => { const fs = await import('fs'); y.load(fs.readFileSync('config.yml','utf8')); console.log('config.yml OK'); })\"",
+    "update": "node updater.js --run-once"
   },
   "allowScripts": {
-    "@whiskeysockets/baileys@6.7.24": true,
-    "protobufjs@7.6.6": true,
-    "sharp": true,
-    "core-js": true
+    "@whiskeysockets/baileys": true,
+    "protobufjs": true
   },
   "dependencies": {
-    "@hapi/boom": "10.0.1",
-    "@whiskeysockets/baileys": "6.7.24",
-    "axios": "1.21.1",
-    "cheerio": "1.2.0",
-    "dotenv": "18.0.10",
-    "file-type": "22.3.0",
-    "js-yaml": "4.3.2",
-    "node-cache": "5.1.2",
-    "node-webpmux": "^3.2.0",
-    "pino": "10.4.0",
-    "qrcode-terminal": "0.12.0",
-    "sharp": "0.35.5"
+    "@hapi/boom": "latest",
+    "@whiskeysockets/baileys": "latest",
+    "axios": "latest",
+    "cheerio": "latest",
+    "dotenv": "latest",
+    "file-type": "latest",
+    "js-yaml": "latest",
+    "node-cache": "latest",
+    "node-webpmux": "latest",
+    "pino": "latest",
+    "sharp": "latest"
   }
 }
