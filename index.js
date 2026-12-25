@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import dns from 'dns/promises';
 import net from 'net';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import makeWASocket, {
   useMultiFileAuthState,
   DisconnectReason,
