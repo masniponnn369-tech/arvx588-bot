@@ -17,7 +17,7 @@ const PKG_PATH = path.resolve(__dirname, 'package.json');
 const FETCH_TIMEOUT_MS = 12000;
 
 export const LIBRARY_SOURCES = [
-  { pkg: '@whiskeysockets/baileys', repo: 'WhiskeySockets/Baileys', web: 'https://baileys.wiki', npm: 'https://www.npmjs.com/package/@whiskeysockets/baileys' },
+  { pkg: 'baileys', repo: 'WhiskeySockets/Baileys', web: 'https://baileys.wiki', npm: 'https://www.npmjs.com/package/baileys' },
   { pkg: '@hapi/boom', repo: 'hapijs/boom', web: 'https://hapi.dev/module/boom/', npm: 'https://www.npmjs.com/package/@hapi/boom' },
   { pkg: 'axios', repo: 'axios/axios', web: 'https://axios-http.com', npm: 'https://www.npmjs.com/package/axios' },
   { pkg: 'cheerio', repo: 'cheeriojs/cheerio', web: 'https://cheerio.js.org', npm: 'https://www.npmjs.com/package/cheerio' },
