@@ -5,6 +5,7 @@ import dns from 'dns/promises';
 import net from 'net';
 import * as yaml from 'js-yaml';
 import makeWASocket, {
+  Browsers,
   useMultiFileAuthState,
   DisconnectReason,
   fetchLatestBaileysVersion,
@@ -763,6 +764,7 @@ async function startBot() {
 
   const sock = makeWASocket({
     ...(version ? { version } : {}),
+    browser: Browsers.android('13'),
     logger,
     auth: { creds: state.creds, keys: makeCacheableSignalKeyStore(state.keys, logger) },
     msgRetryCounterCache,
@@ -1925,9 +1927,10 @@ async function startBot() {
               if (qVo.mediaKey === 'imageMessage') await safeSend(sock, from, { image: buf, caption: 'RVO berhasil dibuka.' }, { quoted: m });
               else if (qVo.mediaKey === 'videoMessage') await safeSend(sock, from, { video: buf, caption: 'RVO berhasil dibuka.' }, { quoted: m });
               else await safeSend(sock, from, { audio: buf, mimetype: qVo.payload.mimetype || 'audio/ogg; codecs=opus' }, { quoted: m });
-            } catch {
-              await safeSend(sock, from, { text: 'Gagal membuka media 1x liat (kemungkinan sudah kedaluwarsa).' }, { quoted: m });
-            }
+            } catch (err) {
+  console.error('[rvo error]', err?.message || err);
+  await safeSend(sock, from, { text: `Gagal membuka media 1x liat: ${err?.message || 'tidak diketahui'}` }, { quoted: m });
+}
             break;
           }
           case 'cekweb': {
