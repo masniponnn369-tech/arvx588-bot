@@ -336,6 +336,42 @@ function isOwnerJid(jid, participants = []) {
   return numOf(found.pn || '') === OWNER_NUMBER || numOf(found.id || found.jid || '') === OWNER_NUMBER;
 }
 
+async function isOwnerSender(m, sender, participants = [], sock = null) {
+  if (!OWNER_NUMBER) return false;
+  const candidates = [
+    sender,
+    m?.key?.participant,
+    m?.key?.participantAlt,
+    m?.key?.participantPn,
+    m?.key?.senderPn,
+    m?.key?.remoteJid,
+    m?.key?.remoteJidAlt,
+  ].filter(Boolean);
+
+  for (const c of candidates) {
+    if (numOf(c) === OWNER_NUMBER) return true;
+  }
+
+  const njid = normalizeJid(sender);
+  const num = numOf(sender);
+  const found = (participants || []).find(
+    (p) => normalizeJid(p.id || p.jid) === njid || numOf(p.id || p.jid) === num
+  );
+  if (found) {
+    if (numOf(found.pn || '') === OWNER_NUMBER) return true;
+    if (numOf(found.phoneNumber || '') === OWNER_NUMBER) return true;
+    if (numOf(found.id || found.jid || '') === OWNER_NUMBER) return true;
+  }
+
+  if (njid.endsWith('@lid') && sock?.signalRepository?.lidMapping?.getPNForLID) {
+    try {
+      const pn = await sock.signalRepository.lidMapping.getPNForLID(njid);
+      if (pn && numOf(pn) === OWNER_NUMBER) return true;
+    } catch {}
+  }
+  return false;
+}
+
 function resolveMemberJid(metadata, num) {
   const found = (metadata?.participants || []).find(
     (p) => numOf(p.id || p.jid) === num || numOf(p.pn || '') === num || numOf(p.lid || '') === num
@@ -546,19 +582,25 @@ function isSimilarUsername(a, b) {
 }
 
 function extractViewOnce(mc) {
-  const wrapper =
-    mc?.viewOnceMessage ||
-    mc?.viewOnceMessageV2 ||
-    mc?.viewOnceMessageV2Extension ||
-    mc?.ephemeralMessage?.message?.viewOnceMessage ||
-    mc?.ephemeralMessage?.message?.viewOnceMessageV2 ||
-    mc?.ephemeralMessage?.message?.viewOnceMessageV2Extension;
-  if (!wrapper?.message) return null;
-  const inner = wrapper.message;
-  const mediaKey = ['imageMessage', 'videoMessage', 'audioMessage', 'documentMessage', 'extendedTextMessage', 'conversation']
-    .find((k) => Boolean(inner[k]));
-  if (!mediaKey) return null;
-  return { inner, mediaKey, payload: inner[mediaKey] };
+  if (!mc) return null;
+  const inner =
+    mc.viewOnceMessage?.message ||
+    mc.viewOnceMessageV2?.message ||
+    mc.viewOnceMessageV2Extension?.message ||
+    mc.ephemeralMessage?.message?.viewOnceMessage?.message ||
+    mc.ephemeralMessage?.message?.viewOnceMessageV2?.message ||
+    mc.ephemeralMessage?.message?.viewOnceMessageV2Extension?.message ||
+    mc;
+
+  const isWrapped = inner !== mc;
+  for (const key of ['imageMessage', 'videoMessage', 'audioMessage', 'documentMessage', 'extendedTextMessage', 'conversation']) {
+    const payload = inner[key];
+    if (!payload) continue;
+    if (isWrapped || (typeof payload === 'object' && payload.viewOnce === true)) {
+      return { inner, mediaKey: key, payload };
+    }
+  }
+  return null;
 }
 
 function scamScoreFor(num) {
@@ -1148,7 +1190,7 @@ async function startBot() {
         if (groupMetadata) groupCache.set(from, groupMetadata);
         const groupName = groupMetadata?.subject || GROUP_NAME_DEFAULT;
         const participants = groupMetadata?.participants || [];
-        const isOwner = isOwnerJid(sender, participants);
+        const isOwner = await isOwnerSender(m, sender, participants, sock);
         const isAdmin = isParticipantAdmin(participants, sender);
         const isBotAdmin = isGroup ? isBotAdminIn(participants, sock) : false;
         const body = extractBody(m.message);
