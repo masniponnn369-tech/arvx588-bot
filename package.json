@@ -5,7 +5,7 @@
   "type": "module",
   "main": "index.js",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=26.0.0"
   },
   "scripts": {
     "start": "node index.js",
@@ -13,12 +13,12 @@
     "update": "node updater.js --run-once"
   },
   "allowScripts": {
-    "@whiskeysockets/baileys": true,
+    "baileys": true,
     "protobufjs": true
   },
   "dependencies": {
     "@hapi/boom": "latest",
-    "@whiskeysockets/baileys": "latest",
+    "baileys": "latest",
     "axios": "latest",
     "cheerio": "latest",
     "dotenv": "latest",
